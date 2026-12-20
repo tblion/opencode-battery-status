@@ -1,0 +1,9 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "battery-guard"
+name = "Battery Guard"
+version = "0.1.0"
+contract = "1.22"
+entry = "init.ts"
+description = "Shows the battery status of your device and the connected OpenCode server."
+os = ["macos", "linux", "windows"]
+capabilities = ["server-rpc", "process"]

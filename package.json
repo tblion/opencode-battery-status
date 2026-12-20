@@ -1,0 +1,47 @@
+{
+  "name": "opencode-battery-guard",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "description": "Battery status and build confirmation for OpenCode",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/server/index.ts",
+    "./rpc": "./src/rpc.ts",
+    "./tui": "./src/tui.tsx",
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "README.fr.md",
+    "src/platform/*.ts",
+    "src/server/*.ts",
+    "src/shared/*.ts",
+    "src/rpc.ts",
+    "src/tui.tsx",
+    "gui/client.ts",
+    "gui/init.ts",
+    "gui/plugin.toml",
+    "docs/validation.md"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "typecheck:gui": "tsc --noEmit -p gui/tsconfig.json"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.6.4"
+  },
+  "devDependencies": {
+    "@opencode/theme": "2.6.4",
+    "@opentui/core": "0.9.18",
+    "@opentui/solid": "0.9.18",
+    "@types/node": "22.19.19",
+    "effect": "4.1.0",
+    "solid-js": "1.9.17",
+    "typescript": "6.0.3",
+    "vitest": "4.1.9"
+  }
+}
