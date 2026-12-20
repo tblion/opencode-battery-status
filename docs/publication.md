@@ -31,7 +31,19 @@ Sur macOS, dans un préfixe et un profil OpenCode neufs hors du dépôt :
 
 Le premier essai RPC avec `opencode api --standalone` a renvoyé `rpc.unavailable` : le processus s’arrêtait avant le chargement asynchrone du plugin sur le profil neuf. La vérification finale utilise un serveur persistant et attend la présence effective du plugin. Cela ne nécessite pas de modification du runtime du plugin.
 
-L’affichage après activation Desktop, les sondes Windows/Linux sur matériel et l’installation OpenCode par nom depuis le registre npm restent non vérifiés.
+L’affichage après activation Desktop et les sondes Windows/Linux sur matériel restent non vérifiés.
+
+## Installation native par nom vérifiée
+
+Un profil macOS neuf, hors du dépôt, a été configuré avec exactement :
+
+```json
+{"plugins": ["opencode-battery-guard"]}
+```
+
+Sans installation npm préalable, sans identifiant npm et avec des caches dédiés, OpenCode 2.6.6 a téléchargé et activé le paquet public `0.1.0`. L’API `/api/plugin` indique une source `package`, un état actif et les quatre fonctionnalités serveur, TUI, RPC et GUI. L’appel CLI au RPC `getStatus` a réussi (code 0), et les 18 fichiers du paquet réellement installé sont identiques à ceux du tarball public vérifié.
+
+Le TUI lancé dans un vrai PTY a affiché l’indicateur compact client/serveur. Le harnais a retourné 0, puis a arrêté uniquement ses processus de test; le processus interactif a nécessité une terminaison forcée après observation. Aucun prompt modèle ni approbation Desktop n’a été envoyé.
 
 ## Contrôles de livraison
 
